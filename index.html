@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="知序，属于你的中文考研学习工作台。集中管理学习资源、每日任务和备考进度。">
-  <title>知序 · 考研个人导航</title>
+  <meta name="description" content="知序，属于你的个人学习资料库。集中管理学习资源、每日任务和学习进度。">
+  <title>知序 · 个人学习资料库</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23396d54'/%3E%3Cpath d='M16 18h14c4 0 6 3 6 5v25c-3-4-7-5-20-5zm32 0H36v25c3-3 6-3 12-3' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     // Apply the saved theme before the first paint. This file needs no network connection.
@@ -22,6 +22,21 @@
     @media(max-width:780px){.tabs{width:100%}.tabs button{padding:8px 12px}.panel-foot{font-size:12px}.resource-card h3{font-size:16px}.search{max-width:100%}}
     @media(max-width:520px){.hero{min-height:330px}.hero h1{font-size:40px}.countdown{gap:12px}.countdown-label{font-size:12px;max-width:36px}.date-button{max-width:130px;font-size:12px;min-height:40px}.date-button .date-value{font-size:12px}.eyebrow,.header-actions select{font-size:12px}.subtle-button{font-size:13px;min-height:40px}.panel-foot{font-size:12px}.tabs button{font-size:13px;min-height:36px}.card-content h3{font-size:16px;padding-right:16px}.card-content p{font-size:13px;padding-right:0}.favorite{top:11px;right:8px;width:32px;height:32px}.resource-card>a{padding:21px 18px;grid-template-columns:44px minmax(0,1fr)}.mobile-nav{bottom:max(16px,env(safe-area-inset-bottom))}.mobile-nav a{font-size:12px;min-width:48px;min-height:42px}.small{font-size:12px}.resource-help{font-size:12px}.task-toggle{font-size:14px}.resource-heading{gap:4px}.resource-heading h2{font-size:20px}.hero p{font-size:14px}}
     @media(prefers-reduced-motion:reduce){.will-reveal{opacity:1;transform:none}.hero,.countdown strong,.card-enter,.favorite.saved,.modal,.toast{animation:none!important}.resource-card:hover{transform:none}*{scroll-behavior:auto!important}}
+      .tabs{max-width:100%;overflow-x:auto}
+    .resource-card .card-bottom{justify-content:flex-start;gap:8px;padding-right:46px;overflow-wrap:anywhere}
+    .edit-link{position:absolute;right:10px;bottom:5px;color:var(--text);font-size:14px;min-width:48px;border-radius:10px}
+    .edit-link:hover{background:var(--bg)}
+    .favorite,.edit-link,.tabs button,[data-open="resource"],.backup button{min-height:44px;min-width:44px}
+    .backup{display:flex;justify-content:center;gap:20px;font-size:14px}
+    .backup button{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+    .modal input,.modal select,#search{font-size:16px;min-width:0}
+    @media(max-width:780px){
+      .resource-toolbar{align-items:stretch;flex-direction:column;gap:10px}
+      .resource-toolbar .local-note{display:flex;font-size:12px}
+      .resource-card .card-content{padding-right:32px;min-width:0;overflow-wrap:anywhere}
+      .resource-card .favorite{right:4px;top:5px}
+      .modal{width:calc(100% - 20px);padding:18px}
+    }
   </style>
 </head>
 <body>
@@ -56,14 +71,14 @@
   </svg>
   <a href="#home" class="skip-link">跳到主要内容</a>
   <header class="header">
-    <a class="brand" href="#home"><span class="brand-icon"><svg class="icon"><use href="#i-book"/></svg></span>知序<span class="brand-sub">考研学习工作台</span></a>
+    <a class="brand" href="#home"><span class="brand-icon"><svg class="icon"><use href="#i-book"/></svg></span>知序<span class="brand-sub">个人学习资料库</span></a>
     <nav class="desktop-nav" aria-label="主导航"><a href="#home" class="active">概览</a><a href="#resources">我的资源</a><a href="#tasks">今日计划</a><a href="#progress">学习进度</a></nav>
-    <div class="header-actions"><select id="theme" aria-label="选择主题"><option value="system">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button class="icon-button" data-open="settings" aria-label="设置考试日期"><svg class="icon"><use href="#i-settings"/></svg></button></div>
+    <div class="header-actions"><select id="theme" aria-label="选择主题"><option value="system">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select><button class="icon-button" data-open="settings" aria-label="设置目标日期"><svg class="icon"><use href="#i-settings"/></svg></button></div>
   </header>
   <main id="home" tabindex="-1">
-    <section id="home-hero" class="hero" aria-label="考研倒计时">
-      <div class="hero-copy"><span class="eyebrow"><span class="status-dot"></span>2027 考研 · 专注当下</span><h1>每一步，都算数。</h1><p>把目光放在今天，把答案交给时间。</p><div class="hero-bottom"><span class="small-line"></span><span>保持专注，持续向前。</span></div></div>
-      <div class="countdown"><span class="countdown-label" id="countdown-label">距离考研还有</span><div><strong id="days">—</strong><span class="days">天</span></div><button class="date-button" data-open="settings" aria-label="修改考试日期"><span id="exam-date" class="date-value"></span><span>暂定日期</span><svg class="icon"><use href="#i-chevron"/></svg></button></div>
+    <section id="home-hero" class="hero" aria-label="学习目标倒计时">
+      <div class="hero-copy"><span class="eyebrow"><span class="status-dot"></span>自主学习 · 专注当下</span><h1>我的学习资料库</h1><p>收藏课程、文章和工具，随时接着学。</p><div class="hero-bottom"><span class="small-line"></span><span>保持专注，持续向前。</span></div></div>
+      <div class="countdown"><span class="countdown-label" id="countdown-label">距离目标还有</span><div><strong id="days">—</strong><span class="days">天</span></div><button class="date-button" data-open="settings" aria-label="修改目标日期"><span id="exam-date" class="date-value"></span><span>调整日期</span><svg class="icon"><use href="#i-chevron"/></svg></button></div>
     </section>
     <div class="overview-grid">
       <section id="tasks" class="panel task-panel reveal" aria-labelledby="tasks-title">
@@ -77,10 +92,11 @@
       </section>
     </div>
     <section id="resources" class="resources-section reveal" aria-labelledby="resources-title">
-      <div class="section-head resource-heading"><div><span class="eyebrow muted">你的学习，从这里开始</span><h2 id="resources-title">我的考研资源 <span id="resource-total" class="resource-total"></span></h2></div><button class="subtle-button" data-open="resource"><svg class="icon"><use href="#i-plus"/></svg>添加资源</button></div>
-      <div class="resource-toolbar"><div class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索网站、资料或工具" aria-label="搜索网站、资料或工具"><button id="clear-search" aria-label="清空搜索" hidden><svg class="icon"><use href="#i-x"/></svg></button><kbd>/</kbd></div><span id="storage-note" class="local-note"><span class="status-dot"></span>数据保存在此设备</span></div>
+      <div class="section-head resource-heading"><div><span class="eyebrow muted">你的学习，从这里开始</span><h2 id="resources-title">学习资源 <span id="resource-total" class="resource-total"></span></h2></div><button class="subtle-button" data-open="resource"><svg class="icon"><use href="#i-plus"/></svg>添加资源</button></div>
+      <div class="resource-toolbar"><div class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索网站、资料或工具" aria-label="搜索网站、资料或工具"><button id="clear-search" aria-label="清空搜索" hidden><svg class="icon"><use href="#i-x"/></svg></button><kbd>/</kbd></div><span id="storage-note" class="local-note"><span class="status-dot"></span>仅存此浏览器，不自动同步</span></div>
       <div id="categories" class="tabs" role="group" aria-label="资源分类"></div><div id="resource-grid" class="resource-grid"></div><div id="resource-empty" class="empty" hidden></div>
-      <p class="resource-help">需要修改网址？在「添加资源」中选择已有资源即可编辑。</p>
+      <div class="backup"><button id="export-links">导出链接</button><button id="import-links">导入链接</button><input hidden type="file" accept=".json,application/json" id="backup-file"></div>
+      <p class="resource-help">清除浏览器数据会丢失修改。可导出新增和修改过的链接，在另一台设备导入。</p>
     </section>
     <section class="recent-section reveal" aria-labelledby="recent-title"><div class="section-head"><h2 id="recent-title">最近访问</h2><span class="muted small">接着上次的进度</span></div><div id="recent-grid" class="recent-grid"></div><div id="recent-empty" class="recent-empty">打开一个资源后，它会出现在这里。</div></section>
     <footer><span class="brand"><svg class="icon"><use href="#i-book"/></svg>知序</span><span>不慌不忙，日有所进。</span><span>为每一个认真努力的你</span></footer>
@@ -89,13 +105,13 @@
   <dialog id="dialog" class="modal" aria-labelledby="dialog-title">
     <div class="section-head"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" aria-label="关闭弹窗"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <form id="task-form" hidden><label for="new-task">今天要完成什么？</label><input id="new-task" name="text" required maxlength="100" placeholder="例如：完成一套英语阅读"><p class="form-note">每天零点（北京时间）重置完成状态，保留任务内容。</p><button class="primary" type="submit">添加任务</button></form>
-    <form id="settings-form" hidden><label for="date-input">目标考试日期</label><input id="date-input" name="date" type="date" min="2000-01-01" max="2100-12-31" required><p class="form-note">默认日期为备考规划的暂定值，请以官方公告为准。你可以随时调整。</p><button class="primary" type="submit">保存日期</button></form>
+    <form id="settings-form" hidden><label for="date-input">目标日期</label><input id="date-input" name="date" type="date" min="2000-01-01" max="2100-12-31" required><p class="form-note">选择考试、课程结业或其他学习目标的日期。</p><button class="primary" type="submit">保存日期</button></form>
     <form id="resource-form" hidden>
       <label for="resource-target">新增或编辑</label><select id="resource-target" name="target"></select>
-      <label for="resource-name">网站名称</label><input id="resource-name" name="name" required maxlength="50" placeholder="例如：复旦大学研究生院">
-      <label for="resource-url">网站地址</label><input id="resource-url" name="url" type="url" required maxlength="2000" placeholder="https://">
-      <label for="resource-description">简短描述</label><input id="resource-description" name="description" maxlength="100" placeholder="招生信息 · 专业课资料">
-      <label for="resource-category">分类</label><select id="resource-category" name="category"></select>
+      <label for="resource-name">网站名称</label><input id="resource-name" name="name" required maxlength="50" placeholder="例如：国家智慧教育平台">
+      <label for="resource-url">网站地址</label><input id="resource-url" name="url" type="url" autocapitalize="none" spellcheck="false" required maxlength="2000" placeholder="https://">
+      <label for="resource-description">简短描述</label><input id="resource-description" name="description" maxlength="100" placeholder="公开课 · 课程笔记">
+      <label for="resource-category">分类</label><input id="resource-category" name="category" list="category-list" required maxlength="20" placeholder="选择或输入新分类"><datalist id="category-list"></datalist>
       <p id="resource-error" class="form-error" role="alert" hidden></p><button class="primary" type="submit">保存资源</button>
     </form>
   </dialog>
@@ -105,7 +121,7 @@
   'use strict';
   (() => {
     const STORAGE_KEY = 'zhixu-dashboard';
-    const CATEGORIES = ['考研信息','数学','英语','政治','专业课','工具'];
+    const CATEGORIES = ['综合','课程','阅读','编程','考研信息','数学','英语','政治','专业课','工具'];
     const SUBJECTS = ['数学','英语','专业课','政治'];
     const COLORS = ['#658f7a','#6e8ba9','#a58cba','#c2a06c'];
     const DEFAULT_RESOURCES = [
@@ -268,6 +284,8 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
     // Validate persisted data. All user text is escaped before rendering.
+    const categories = () => [...new Set([...CATEGORIES,...state.custom.map(r=>r.category)])];
+    const validCategory = c => typeof c==='string' && c.trim()===c && c.length>0 && c.length<=20 && !['全部','收藏'].includes(c);
     function normalize(saved) {
       const result = defaults();
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return result;
@@ -282,13 +300,13 @@
       for (const name of SUBJECTS) if (saved.progress && Number.isFinite(saved.progress[name])) result.progress[name] = Math.round(Math.max(0,Math.min(100,saved.progress[name])));
       if (Array.isArray(saved.custom)) {
         const seen = new Set();
-        result.custom = saved.custom.filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && r.name.trim() && typeof r.url === 'string' && validURL(r.url) && CATEGORIES.includes(r.category) && !seen.has(r.id) && seen.add(r.id)).map(r => ({id:r.id,name:r.name.slice(0,50),url:r.url,description:typeof r.description === 'string'?r.description.slice(0,100):'我的学习资源',category:r.category,icon:ICONS[r.icon]?r.icon:'BookOpen',color:['blue','green','orange','purple','red','pink','gray'].includes(r.color)?r.color:'green'}));
+        result.custom = saved.custom.filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && r.name.trim() && typeof r.url === 'string' && validURL(r.url) && validCategory(r.category) && !seen.has(r.id) && seen.add(r.id)).map(r => ({id:r.id,name:r.name.slice(0,50),url:r.url,description:typeof r.description === 'string'?r.description.slice(0,100):'我的学习资源',category:r.category,icon:ICONS[r.icon]?r.icon:'BookOpen',color:['blue','green','orange','purple','red','pink','gray'].includes(r.color)?r.color:'green'}));
       }
       return result;
     }
     function toast(message) {clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
-    function save() {try {localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageAvailable=true;} catch {storageAvailable=false;toast('浏览器存储不可用，本次修改无法保存。');} updateStorageNote();}
-    function updateStorageNote() {$('storage-note').innerHTML=storageAvailable?'<span class="status-dot"></span>数据保存在此设备':'当前浏览器无法保存数据';}
+    function save(next=state) {try {localStorage.setItem(STORAGE_KEY,JSON.stringify(next));state=next;storageAvailable=true;} catch {storageAvailable=false;toast('浏览器存储不可用，本次修改无法保存。');} updateStorageNote();return storageAvailable;}
+    function updateStorageNote() {$('storage-note').innerHTML=storageAvailable?'<span class="status-dot"></span>仅存此浏览器，不自动同步':'当前浏览器无法保存数据';}
     function allResources() {const edited=new Map(state.custom.map(r=>[r.id,r]));return [...DEFAULT_RESOURCES.map(r=>edited.get(r.id)||r),...state.custom.filter(r=>!DEFAULT_RESOURCES.some(d=>d.id===r.id))];}
     function resourceIcon(r) {return `<span class="resource-icon ${r.color}">${icon(ICONS[r.icon]||'book',23)}</span>`;}
     function applyTheme() {document.documentElement.dataset.theme=state.theme==='system'?(systemTheme.matches?'dark':'light'):state.theme;$('theme').value=state.theme;}
@@ -297,7 +315,7 @@
     function updateCountdown() {
       const delta=Math.round((Date.parse(state.examDate+'T00:00:00+08:00')-Date.parse(today()+'T00:00:00+08:00'))/86400000);
       $('days').textContent=String(Math.max(0,delta));
-      $('countdown-label').textContent=delta<0?'考试日期已过':delta===0?'今天是考试日':'距离考研还有';
+      $('countdown-label').textContent=delta<0?'目标日期已过':delta===0?'今天是目标日':'距离目标还有';
       $('exam-date').textContent=state.examDate.replaceAll('-','.');
       $('today-date').textContent=new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Shanghai'}).format(new Date());
     }
@@ -320,18 +338,19 @@
     $('progress-list').addEventListener('input',e=>{if(!e.target.dataset.subject)return;const value=Number(e.target.value);state.progress[e.target.dataset.subject]=value;e.target.style.setProperty('--value',value+'%');e.target.previousElementSibling.querySelector('output').textContent=value;updateAverage();});
     $('progress-list').addEventListener('change',save);
 
-    function renderCategories() {$('categories').innerHTML=['全部',...CATEGORIES,'收藏'].map(c=>`<button type="button" data-category="${c}" aria-pressed="${category===c}" class="${category===c?'selected':''}">${c==='收藏'?icon('star',13):''}${c}</button>`).join('');}
+    function renderCategories() {$('categories').innerHTML=['全部',...categories(),'收藏'].map(c=>`<button type="button" data-category="${escape(c)}" aria-pressed="${category===c}" class="${category===c?'selected':''}">${c==='收藏'?icon('star',13):''}${escape(c)}</button>`).join('');}
     $('categories').addEventListener('click',e=>{const button=e.target.closest('[data-category]');if(!button)return;category=button.dataset.category;renderCategories();renderResources();[...$('categories').children].find(b=>b.dataset.category===category)?.focus({preventScroll:true});});
     function renderResources(focusFavorite) {
-      const all=allResources(),needle=query.trim().toLocaleLowerCase(),filtered=all.filter(r=>(category==='全部'||category==='收藏'&&state.favorites.includes(r.id)||category===r.category)&&`${r.name} ${r.description} ${r.category}`.toLocaleLowerCase().includes(needle));
+      const all=allResources(),needle=query.trim().toLocaleLowerCase(),filtered=all.filter(r=>(category==='全部'||category==='收藏'&&state.favorites.includes(r.id)||category===r.category)&&`${r.name} ${r.description} ${r.url} ${r.category}`.toLocaleLowerCase().includes(needle));
       $('resource-total').textContent=`${all.length} 个资源`;
       // Cards use native anchors for new tabs. Placeholder links open the editor.
-      $('resource-grid').innerHTML=filtered.map((r,i)=>`<article class="resource-card card-enter" style="--delay:${Math.min(i,8)*30}ms"><a href="${escape(r.url||'#resources')}" ${r.url?'target="_blank" rel="noopener noreferrer"':''} data-visit="${escape(r.id)}" aria-label="${escape(r.name)}${r.url?'，新标签页打开':'，设置网址'}">${resourceIcon(r)}<div class="card-content"><h3>${escape(r.name)}</h3><p>${escape(r.description)}</p></div><div class="card-bottom"><span>${r.category}</span>${icon('arrow',16)}</div></a><button class="favorite ${state.favorites.includes(r.id)?'saved':''}" data-favorite="${escape(r.id)}" aria-pressed="${state.favorites.includes(r.id)}" aria-label="${state.favorites.includes(r.id)?'取消收藏':'收藏'}${escape(r.name)}">${icon('star',16)}</button></article>`).join('');
+      $('resource-grid').innerHTML=filtered.map((r,i)=>`<article class="resource-card card-enter" style="--delay:${Math.min(i,8)*30}ms"><a href="${escape(r.url||'#resources')}" ${r.url?'target="_blank" rel="noopener noreferrer"':''} data-visit="${escape(r.id)}" aria-label="${escape(r.name)}${r.url?'，新标签页打开':'，设置网址'}">${resourceIcon(r)}<div class="card-content"><h3>${escape(r.name)}</h3><p>${escape(r.description)}</p></div><div class="card-bottom"><span>${escape(r.category)}</span>${icon('arrow',16)}</div></a><button class="favorite ${state.favorites.includes(r.id)?'saved':''}" data-favorite="${escape(r.id)}" aria-pressed="${state.favorites.includes(r.id)}" aria-label="${state.favorites.includes(r.id)?'取消收藏':'收藏'}${escape(r.name)}">${icon('star',16)}</button><button class="edit-link" data-edit="${escape(r.id)}" aria-label="编辑${escape(r.name)}">编辑</button></article>`).join('');
       $('resource-empty').hidden=filtered.length!==0;
       if(!filtered.length)$('resource-empty').innerHTML=icon('search',28)+`<h3>${category==='收藏'&&!needle?'还没有收藏资源':'没有找到相关资源'}</h3><p>${category==='收藏'&&!needle?'点击卡片上的星标，将常用资源留在这里。':'试试其他关键词，或添加你的学习资源。'}</p>`;
       if(focusFavorite){const button=[...$('resource-grid').querySelectorAll('[data-favorite]')].find(b=>b.dataset.favorite===focusFavorite);if(button)button.focus({preventScroll:true});else [...$('categories').children].find(b=>b.dataset.category===category)?.focus({preventScroll:true});}
     }
     $('resource-grid').addEventListener('click',e=>{
+      const edit=e.target.closest('[data-edit]');if(edit){openDialog('resource',edit.dataset.edit);return;}
       const button=e.target.closest('[data-favorite]');if(button){const id=button.dataset.favorite;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();renderResources(id);return;}
       const link=e.target.closest('[data-visit]');if(link)visit(link,e);
     });
@@ -347,15 +366,15 @@
     function closeDialog() {$('dialog').close();}
     function populateResource(id) {
       const r=allResources().find(r=>r.id===id);$('resource-target').value=id||'';
-      $('resource-name').value=r?r.name:'';$('resource-url').value=r?r.url:'';$('resource-description').value=r?r.description:'';$('resource-category').value=r?r.category:'考研信息';$('resource-error').hidden=true;
+      $('resource-name').value=r?r.name:'';$('resource-url').value=r?r.url:'';$('resource-description').value=r?r.description:'';$('resource-category').value=r?r.category:validCategory(category)?category:'综合';$('resource-error').hidden=true;
     }
     function openDialog(type,target='') {
       previousFocus=document.activeElement;
       for(const name of ['task','settings','resource'])$(name+'-form').hidden=name!==type;
-      $('dialog-title').textContent={task:'添加今日任务',settings:'考试日期设置',resource:'管理学习资源'}[type];
+      $('dialog-title').textContent={task:'添加今日任务',settings:'目标日期设置',resource:'管理学习资源'}[type];
       if(type==='task')$('task-form').reset();
       if(type==='settings')$('date-input').value=state.examDate;
-      if(type==='resource'){$('resource-target').innerHTML='<option value="">新增资源</option><optgroup label="编辑已有资源">'+allResources().map(r=>`<option value="${escape(r.id)}">${escape(r.name)}</option>`).join('')+'</optgroup>';$('resource-category').innerHTML=CATEGORIES.map(c=>`<option>${c}</option>`).join('');populateResource(target);}
+      if(type==='resource'){$('resource-target').innerHTML='<option value="">新增资源</option><optgroup label="编辑已有资源">'+allResources().map(r=>`<option value="${escape(r.id)}">${escape(r.name)}</option>`).join('')+'</optgroup>';$('category-list').innerHTML=categories().map(c=>`<option>${escape(c)}</option>`).join('');populateResource(target);}
       $('dialog').showModal();document.body.classList.add('modal-open');requestAnimationFrame(()=>$(type==='task'?'new-task':type==='settings'?'date-input':target?'resource-url':'resource-name').focus());
     }
     document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.open)));
@@ -366,7 +385,65 @@
     $('task-form').addEventListener('submit',e=>{e.preventDefault();const text=$('new-task').value.trim();if(!text){$('new-task').setCustomValidity('请输入任务内容。');$('new-task').reportValidity();return;}resetDay();state.tasks.push({id:uid(),text,done:false});save();renderTasks();closeDialog();toast('任务已添加。');});
     $('new-task').addEventListener('input',()=> $('new-task').setCustomValidity(''));
     $('settings-form').addEventListener('submit',e=>{e.preventDefault();const date=$('date-input').value;if(!validDate(date)){toast('请选择有效日期。');return;}state.examDate=date;save();updateCountdown();closeDialog();});
-    $('resource-form').addEventListener('submit',e=>{e.preventDefault();const name=$('resource-name').value.trim(),url=$('resource-url').value.trim();if(!name||!validURL(url)){$('resource-error').textContent='请填写网站名称，并输入以 https:// 或 http:// 开头的有效网址。';$('resource-error').hidden=false;return;}const id=$('resource-target').value||uid(),existing=allResources().find(r=>r.id===id);const r={id,name,url,description:$('resource-description').value.trim()||'我的学习资源',category:$('resource-category').value,icon:existing?existing.icon:'BookOpen',color:existing?existing.color:'green'};state.custom=[...state.custom.filter(x=>x.id!==id),r];save();renderResources();renderRecent();closeDialog();toast('学习资源已保存。');});
+    function saveLinks(links) {
+      const merged = new Map(state.custom.map(r=>[r.id,r]));
+      for(const link of links) merged.set(link.id,link);
+      if(!save({...state,custom:[...merged.values()]})) return false;
+      category='全部';
+      query=$('search').value='';
+      $('clear-search').hidden=true;
+      renderCategories();
+      renderResources();
+      renderRecent();
+      return true;
+    }
+    $('resource-form').addEventListener('submit',e=>{
+      e.preventDefault();
+      const error = message => {
+        $('resource-error').textContent=message;
+        $('resource-error').hidden=false;
+      };
+      const name=$('resource-name').value.trim(), url=$('resource-url').value.trim();
+      const group=$('resource-category').value.trim();
+      if(!name || !validURL(url)) return error('请填写名称和有效的 HTTP 或 HTTPS 网址。');
+      if(!validCategory(group)) return error('请输入分类，不能使用“全部”或“收藏”。');
+      const id=$('resource-target').value||uid();
+      const existing=allResources().find(r=>r.id===id);
+      const link={id,name,url,category:group,description:$('resource-description').value.trim()||'我的学习资源',
+        icon:existing?.icon||'BookOpen',color:existing?.color||'green'};
+      if(!saveLinks([link])) return error('未保存，请检查浏览器存储权限或剩余空间后重试。');
+      closeDialog();
+      toast('学习资源已保存到此浏览器。');
+      const card=[...$('resource-grid').querySelectorAll('[data-edit]')].find(b=>b.dataset.edit===id);
+      card?.scrollIntoView({block:'center'});
+    });
+
+    $('export-links').onclick=()=>{
+      const file=new Blob([JSON.stringify({version:1,custom:state.custom},null,2)],{type:'application/json'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(file);
+      a.download='zhixu-'+today()+'.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    };
+    $('import-links').onclick=()=>$('backup-file').click();
+    $('backup-file').onchange=async e=>{
+      const file=e.target.files[0];
+      e.target.value='';
+      if(!file) return;
+      try {
+        const data=JSON.parse(await file.text());
+        if(data.version!==1 || !Array.isArray(data.custom)) throw Error();
+        const links=normalize({custom:data.custom}).custom;
+        if(links.length!==data.custom.length || links.some(r=>!r.id || r.url.length>2000)) throw Error();
+        if(!links.length) return toast('备份中没有链接。');
+        const ids=new Set(allResources().map(r=>r.id));
+        const count=links.filter(r=>ids.has(r.id)).length;
+        if(confirm(`导入 ${links.length} 条链接，其中 ${count} 条将覆盖相同 ID 的资源。请确认文件来源可信。`)){
+          if(saveLinks(links)) toast('链接已导入此浏览器。');
+        }
+      } catch { toast('无法读取链接备份，请检查文件格式和网址。'); }
+    };
 
     function renderAll() {applyTheme();renderTasks();renderProgress();renderCategories();renderResources();renderRecent();updateCountdown();}
     try {const raw=localStorage.getItem(STORAGE_KEY);if(raw)state=normalize(JSON.parse(raw));}catch(error){if(error instanceof SyntaxError)toast('本地数据无法读取，已恢复默认设置。');else{storageAvailable=false;toast('浏览器存储不可用，数据只能在本次打开时使用。');}}
@@ -374,7 +451,7 @@
     setInterval(resetDay,30000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)resetDay();});
     window.addEventListener('storage',e=>{if(e.key!==STORAGE_KEY)return;try{state=normalize(e.newValue?JSON.parse(e.newValue):null);renderAll();}catch{toast('另一标签页的数据无法读取。');}});
-    if('IntersectionObserver' in window&&!reducedMotion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:0.05});document.querySelectorAll('.reveal').forEach(section=>{section.classList.add('will-reveal');observer.observe(section);});}
+    if('IntersectionObserver' in window&&!reducedMotion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:0});document.querySelectorAll('.reveal').forEach(section=>{section.classList.add('will-reveal');observer.observe(section);});}
     // Keep mobile and desktop navigation aligned with the section in view.
     function highlightNav(id){document.querySelectorAll('.desktop-nav a,.mobile-nav a').forEach(a=>{const selected=a.getAttribute('href')==='#'+id;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
     highlightNav('home');
